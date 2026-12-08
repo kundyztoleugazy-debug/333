@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="same-origin">
+  <title>Панель учителя · ИграДел</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/teacher.css">
+  <script type="module" src="/teacher.js"></script>
+</head>
+<body class="teacher-page">
+  <header class="teacher-header">
+    <div class="teacher-header-inner">
+      <a class="teacher-brand" href="/" aria-label="ИграДел — мастерская ученика">
+        <span class="teacher-mark" aria-hidden="true">✦</span>
+        <span><small>ИГРОВАЯ МАСТЕРСКАЯ</small><strong>ИграДел</strong></span>
+      </a>
+      <nav aria-label="Навигация" class="teacher-nav">
+        <a href="/">Мастерская ученика</a>
+        <button id="logout" class="teacher-button teacher-button-muted" type="button" hidden>Выйти</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="teacher-shell">
+    <section id="login-view" class="teacher-login" aria-labelledby="login-title" hidden>
+      <div class="teacher-login-decor" aria-hidden="true">✦</div>
+      <div class="teacher-login-content">
+        <h1 id="login-title">Вход для учителя</h1>
+        <p>Управляйте тремя классами и наблюдайте, как ученики создают игры.</p>
+        <form id="login-form">
+          <label for="teacher-password">Пароль</label>
+          <input type="password" id="teacher-password" name="password" required autocomplete="current-password">
+          <button class="teacher-button teacher-button-primary" type="submit">Открыть панель</button>
+          <p id="login-error" class="teacher-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <p id="initial-status" class="teacher-message" role="status">Подключаемся к мастерской…</p>
+
+    <section id="dashboard" aria-labelledby="dashboard-title" hidden>
+      <div class="teacher-intro">
+        <div>
+          <p class="teacher-eyebrow">3 класс · 2 четверть</p>
+          <h1 id="dashboard-title">Панель учителя</h1>
+          <p>«Моя игра» · Промежуточное оценивание № 2 · 14 баллов</p>
+        </div>
+        <div id="sync-status" class="teacher-sync">Подключение…</div>
+      </div>
+
+      <div class="teacher-toolbar">
+        <div id="class-tabs" class="teacher-tabs" role="group" aria-label="Выбрать класс">
+          <button type="button" data-class="А" aria-pressed="true">3 «А»</button>
+          <button type="button" data-class="Б" aria-pressed="false">3 «Б»</button>
+          <button type="button" data-class="В" aria-pressed="false">3 «В»</button>
+        </div>
+        <div class="teacher-class-access">
+          <span id="class-access-text" class="teacher-badge"></span>
+          <button id="class-toggle" class="teacher-button teacher-button-muted" type="button">Закрыть доступ</button>
+        </div>
+      </div>
+
+      <dl class="teacher-metrics" aria-label="Статистика класса">
+        <div><dt>Всего учеников</dt><dd id="metric-total">0</dd></div>
+        <div><dt>В работе</dt><dd id="metric-active">0</dd></div>
+        <div><dt>Сдали</dt><dd id="metric-submitted">0</dd></div>
+        <div><dt>Проверены</dt><dd id="metric-graded">0</dd></div>
+      </dl>
+
+      <p id="dashboard-error" class="teacher-error teacher-error-bar" role="alert" hidden></p>
+
+      <section id="code-card" class="teacher-code-card" aria-labelledby="code-title" hidden>
+        <div>
+          <h2 id="code-title">Код для ученика</h2>
+          <p id="code-description"></p>
+        </div>
+        <strong id="issued-code" class="teacher-code"></strong>
+        <div class="teacher-actions">
+          <button id="copy-code" class="teacher-button teacher-button-primary" type="button">Копировать</button>
+          <button id="dismiss-code" class="teacher-button teacher-button-muted" type="button">Готово</button>
+        </div>
+      </section>
+
+      <div class="teacher-workspace">
+        <section class="teacher-panel" aria-labelledby="roster-title">
+          <div class="teacher-panel-heading">
+            <h2 id="roster-title">Ученики</h2>
+            <button id="show-add" class="teacher-button teacher-button-primary" type="button" aria-expanded="false" aria-controls="add-form">+ Добавить</button>
+          </div>
+          <form id="add-form" class="teacher-add-form" hidden>
+            <label for="student-name">Имя или псевдоним</label>
+            <div class="teacher-add-fields">
+              <input id="student-name" name="name" type="text" maxlength="60" required autocomplete="off">
+              <button class="teacher-button teacher-button-primary" type="submit">Создать код</button>
+            </div>
+          </form>
+          <p id="no-students" class="teacher-message">Добавьте ученика, чтобы выдать ему код для входа.</p>
+          <div id="roster-wrap" class="teacher-roster-wrap" hidden>
+            <table class="teacher-roster">
+              <thead><tr><th scope="col">Ученик</th><th scope="col">Этап</th><th scope="col">Активность</th></tr></thead>
+              <tbody id="roster-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="student-panel" class="teacher-panel teacher-student-panel" aria-label="Работа ученика">
+          <p id="select-student" class="teacher-message">Выберите ученика, чтобы увидеть его работу.</p>
+          <div id="student-detail" hidden>
+            <div class="teacher-panel-heading teacher-detail-heading">
+              <div>
+                <h2 id="detail-name" tabindex="-1"></h2>
+                <p id="detail-stage"></p>
+              </div>
+              <span id="detail-status" class="teacher-badge"></span>
+            </div>
+            <div class="teacher-detail-content">
+              <div class="teacher-actions">
+                <button id="download-project" class="teacher-button teacher-button-muted" type="button" hidden>Скачать Scratch-проект</button>
+                <button id="rotate-code" class="teacher-button teacher-button-muted" type="button">Выдать новый код</button>
+                <button id="reopen" class="teacher-button teacher-button-muted" type="button" hidden>Вернуть на доработку</button>
+              </div>
+              <p id="detail-error" class="teacher-error teacher-detail-error" role="alert" hidden></p>
+              <h3>Что уже сделано</h3>
+              <div id="draft-evidence"></div>
+              <details id="student-activity" class="teacher-activity">
+                <summary>Ход работы</summary>
+                <p id="activity-message" class="teacher-message">Загружаем события…</p>
+                <ol id="activity-list" hidden></ol>
+              </details>
+              <form id="grade-form" class="teacher-grade-form" hidden>
+                <div class="teacher-grade-heading">
+                  <div>
+                    <h3>Оценивание</h3>
+                    <p id="grade-information"></p>
+                  </div>
+                  <output id="score-total" class="teacher-score" aria-label="Сумма баллов"></output>
+                </div>
+                <div id="rubric-fields"></div>
+                <label for="grade-feedback">Комментарий ученику</label>
+                <textarea id="grade-feedback" name="feedback" maxlength="500" rows="3" placeholder="Что получилось и что можно улучшить"></textarea>
+                <button class="teacher-button teacher-button-primary" type="submit">Сохранить оценку</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p id="dashboard-notice" class="teacher-notice" role="status" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

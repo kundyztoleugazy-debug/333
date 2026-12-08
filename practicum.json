@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "mode": "simulation",
+  "grade": 3,
+  "subject": "Цифровая грамотность",
+  "topic": "Моя игра. Промежуточное оценивание № 2",
+  "interface_language": "ru",
+  "content_language": "ru",
+  "objective_source": "teacher_file",
+  "learning_objectives": [
+    {
+      "id": "3.4.1.1",
+      "text": "Создавать циклический алгоритм в словесной и графической форме."
+    },
+    {
+      "id": "3.2.4.1",
+      "text": "Создавать несколько фонов для сцены в среде программирования Scratch."
+    },
+    {
+      "id": "3.4.2.2",
+      "text": "Реализовать взаимодействие нескольких персонажей в среде программирования Scratch."
+    },
+    {
+      "id": "3.4.2.1",
+      "text": "Реализовать циклический алгоритм в среде программирования Scratch по готовому сценарию."
+    }
+  ],
+  "task_ids": [
+    "words",
+    "diagram",
+    "repeat",
+    "backgrounds",
+    "characters",
+    "interaction",
+    "costumes"
+  ],
+  "scoring": "assessment_package",
+  "assessment": {
+    "skill": "school-assessment-primary",
+    "validated": true,
+    "artifact_ref": "public/assessment.js"
+  },
+  "adaptation_note": "Цели взяты из приложенного КТП, 2 четверть, раздел 3, строки 9–15. Практическая работа выполняется в браузерной мастерской с экспортом в Scratch 3. Рубрика из семи критериев проверена на сумму 14 баллов. Нормативный статус шкалы требует отдельной сверки."
+}

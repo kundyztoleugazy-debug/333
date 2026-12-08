@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7fc">
+  <meta name="description" content="Игровая мастерская для 3 класса. Придумай свою игру и собери её по шагам.">
+  <title>ИграДел — Мастерская игр</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="/" aria-label="ИграДел, главная">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 7.5h10.8c1.8 0 2.8 1.4 3.1 3l.9 4.7c.4 2.4-2.1 3.9-3.8 2.3l-2-2h-7l-2 2c-1.7 1.6-4.2.1-3.8-2.3l.9-4.7c.3-1.6 1.3-3 2.9-3Z" stroke="currentColor" stroke-width="1.7"/><path d="M7.8 10.2v4M5.8 12.2h4m6.1.2h.1m2-1.9h.1" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg></span>
+        Игра<span class="brand-accent">Дел</span>
+      </a>
+      <nav aria-label="Разделы">
+        <a href="#route" class="top-link" id="route-link">Маршрут</a>
+        <a href="/teacher" class="outline top-teacher"><span aria-hidden="true">♙</span> Кабинет учителя</a>
+        <button class="outline" id="logout" type="button" hidden>Выйти</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section id="landing">
+      <section class="hero-banner" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span aria-hidden="true">✦</span> ЦИФРОВАЯ ГРАМОТНОСТЬ · 3 КЛАСС</div>
+          <h1 id="hero-title">Создай свою<br><em>первую игру!</em></h1>
+          <p>Выбери мир и героев, оживи их с помощью блоков и покажи учителю, что у тебя получилось.</p>
+          <a href="#join" class="button hero-button">Начать игру <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-visual" aria-hidden="true"><span class="hero-fallback">🎮</span><span class="orbit-star star-one">✦</span><span class="orbit-star star-two">✧</span><span class="orbit-star star-three">✦</span></div>
+      </section>
+      <div class="landing-grid">
+        <section id="route" class="route">
+          <p class="eyebrow">ТВОЙ МАРШРУТ</p>
+          <h2>От идеи до игры</h2>
+          <div class="route-grid" id="route-grid"></div>
+        </section>
+        <aside class="join-card" id="join" aria-labelledby="join-title">
+          <div class="join-icon" aria-hidden="true">⚡</div>
+          <h2 id="join-title">Вход ученика</h2>
+          <p>Введи личный код, который дал учитель. Он откроет твою игру.</p>
+          <form id="join-form">
+            <label for="join-code">Твой код</label>
+            <div class="join-form-row">
+              <input id="join-code" name="code" placeholder="Код ученика" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" required>
+              <button type="submit" class="button" aria-label="Войти">→</button>
+            </div>
+            <p id="join-error" class="error" role="alert" hidden></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+    <section id="workshop" hidden aria-label="Мастерская"></section>
+  </main>
+
+  <footer class="site-footer"><div class="shell"><span>ИграДел</span><span>2 четверть · Промежуточное оценивание № 2</span></div></footer>
+  <script type="module" src="/student.js"></script>
+</body>
+</html>
